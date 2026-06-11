@@ -15,7 +15,7 @@ st.set_page_config(
 )
 
 st.title("Credit Card Fraud Detection")
-st.caption("Interactive demo — model trained on the Kaggle credit card fraud dataset")
+st.caption("Interactive demo - model trained on the Kaggle credit card fraud dataset")
 
 # --- hardcoded metrics from training runs ---
 # pulled these from the last training output, easier than loading models on streamlit cloud
@@ -46,7 +46,7 @@ MODELS = {
     },
 }
 
-# ── Model Comparison ─────────────────────────────────────────────────────────
+# Model Comparison
 
 st.header("Model Performance")
 
@@ -79,7 +79,7 @@ fig_f1.update_layout(
 )
 st.plotly_chart(fig_f1, use_container_width=True)
 
-# ── ROC Curves (simulated from AUC values) ──────────────────────────────────
+# ROC Curves (simulated from AUC values)
 
 st.subheader("ROC Curves")
 st.caption("Approximate curves generated from AUC values for visualization")
@@ -126,9 +126,9 @@ fig_roc.update_layout(
 )
 st.plotly_chart(fig_roc, use_container_width=True)
 
-# ── Confusion Matrix (XGBoost) ──────────────────────────────────────────────
+# Confusion Matrix (XGBoost)
 
-st.subheader("Confusion Matrix — XGBoost")
+st.subheader("Confusion Matrix - XGBoost")
 st.caption("Based on test set results (20% holdout)")
 
 # these numbers are from the actual test run
@@ -149,7 +149,7 @@ fig_cm.update_layout(
 )
 st.plotly_chart(fig_cm, use_container_width=True)
 
-# ── Interactive Prediction ───────────────────────────────────────────────────
+# Interactive Prediction
 
 st.header("Try a Prediction")
 st.write("Enter transaction features below to see if the model flags it as fraud.")
@@ -207,10 +207,10 @@ if st.button("Predict", type="primary"):
     st.divider()
 
     if fraud_prob > 0.5:
-        st.error(f"⚠️ FRAUD DETECTED — probability: {fraud_prob:.2%}")
+        st.error(f"⚠️ FRAUD DETECTED - probability: {fraud_prob:.2%}")
         st.warning("This transaction would be flagged for manual review.")
     else:
-        st.success(f"✅ Transaction looks legit — fraud probability: {fraud_prob:.2%}")
+        st.success(f"✅ Transaction looks legit - fraud probability: {fraud_prob:.2%}")
 
     # show the probability gauge
     fig_gauge = go.Figure(go.Indicator(
@@ -230,7 +230,7 @@ if st.button("Predict", type="primary"):
     fig_gauge.update_layout(template="plotly_dark", height=300)
     st.plotly_chart(fig_gauge, use_container_width=True)
 
-# ── Footer ───────────────────────────────────────────────────────────────────
+# Footer
 
 st.divider()
 st.caption("Dataset: [Kaggle Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) | "

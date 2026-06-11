@@ -68,7 +68,6 @@ def train_all_models(X_train, y_train):
     return models
 
 
-# TODO: add cross-validation later
 def find_best_model(models, X_test, y_test):
     """Compare models on test set and return the best one based on F1"""
     from sklearn.metrics import f1_score

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FraudShield — Credit Card Fraud Detection</title>
+<title>FraudShield - Credit Card Fraud Detection</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -117,7 +117,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--gold
 <section class="hero">
   <div class="hcard">
     <h2>Fraud is <em>rare</em>.<br>That makes it hard.</h2>
-    <p>Trained on the ULB public credit card fraud dataset — 284,807 transactions with only 0.172% labelled fraud. Tuned to minimise false positives while catching the long tail of class-imbalanced anomalies.</p>
+    <p>Trained on the ULB public credit card fraud dataset - 284,807 transactions with only 0.172% labelled fraud. Tuned to minimise false positives while catching the long tail of class-imbalanced anomalies.</p>
     <div class="hstats">
       <div><div class="n g">0.87</div><div class="l">F1 Score</div></div>
       <div><div class="n g">0.98</div><div class="l">ROC-AUC</div></div>
@@ -155,13 +155,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--gold
         <tr class="best"><td class="name"><span class="dot"></span><b>XGBoost</b></td><td class="num">0.93</td><td class="num">0.85</td><td class="num">0.87</td><td class="num">0.98</td></tr>
       </tbody>
     </table>
-    <p style="color:var(--dim);font-size:12.5px;margin-top:18px;line-height:1.6">XGBoost wins on the class-imbalanced F1 after SMOTE oversampling on the training set. Logistic Regression is included as a baseline — it reminds us how far a linear decision surface gets before precision collapses on PCA noise.</p>
+    <p style="color:var(--dim);font-size:12.5px;margin-top:18px;line-height:1.6">XGBoost wins on the class-imbalanced F1 after SMOTE oversampling on the training set. Logistic Regression is included as a baseline - it reminds us how far a linear decision surface gets before precision collapses on PCA noise.</p>
   </div>
 </section>
 
 <section class="grid-2">
   <div class="panel">
-    <div class="pheader"><div><h3>Confusion Matrix</h3><div class="ps">XGBoost @ threshold 0.50 — 56,961 holdout samples</div></div></div>
+    <div class="pheader"><div><h3>Confusion Matrix</h3><div class="ps">XGBoost @ threshold 0.50 - 56,961 holdout samples</div></div></div>
     <div class="cm">
       <div class="h"></div><div class="h">Predicted Legit</div><div class="h">Predicted Fraud</div>
       <div class="rh">True Legit</div>

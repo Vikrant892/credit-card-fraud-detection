@@ -47,9 +47,8 @@ def predict_transaction(transaction_dict, model=None):
     return result
 
 
-# TODO: add batch prediction for CSV files
 def predict_batch(csv_path, model=None):
-    """predict on a whole CSV file - not fully implemented yet"""
+    """Predict fraud labels for every row in a CSV file."""
     if model is None:
         model = load_model()
     df = pd.read_csv(csv_path)
@@ -58,14 +57,14 @@ def predict_batch(csv_path, model=None):
 
 
 if __name__ == '__main__':
-    # demo with a fake transaction (random values)
+    # Example transaction for a standalone run.
     np.random.seed(42)
-    fake_transaction = {f'V{i}': np.random.randn() for i in range(1, 29)}
-    fake_transaction['Amount_scaled'] = 0.5
-    fake_transaction['Time_scaled'] = -0.3
+    sample_transaction = {f'V{i}': np.random.randn() for i in range(1, 29)}
+    sample_transaction['Amount_scaled'] = 0.5
+    sample_transaction['Time_scaled'] = -0.3
 
     try:
-        result = predict_transaction(fake_transaction)
+        result = predict_transaction(sample_transaction)
         print(f"\nPrediction: {result['label']}")
         print(f"Confidence: {result['confidence']:.2%}")
         print(f"Fraud probability: {result['fraud_probability']:.4f}")
